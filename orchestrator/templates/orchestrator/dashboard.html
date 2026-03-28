@@ -1,0 +1,192 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PS2 Workflow Orchestrator</title>
+    <link rel="stylesheet" href="{% static 'orchestrator/styles.css' %}" />
+  </head>
+  <body>
+    <main
+      class="shell"
+      data-scenarios-url="{% url 'api-scenarios' %}"
+      data-start-url="{% url 'start-workflow' %}"
+      data-demo-url-prefix="/api/demo/"
+    >
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PS2 | Agentic AI for Autonomous Enterprise Workflows</p>
+          <h1>Workflow Orchestrator for employee onboarding</h1>
+          <p class="lede">
+            A live demo that parses a new-hire request, coordinates specialized agents, recovers
+            from a failure, and leaves behind a complete audit trail.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary" data-run-button>Start Onboarding</button>
+          <button class="secondary" data-reset-button>Reset</button>
+          <span class="status-pill" data-status-pill>idle</span>
+        </div>
+      </section>
+
+      <section class="impact-strip">
+        <article class="impact-card">
+          <div class="panel-subhead">
+            <p class="section-kicker">Impact</p>
+            <h2>From manual onboarding to a guided 5-agent workflow</h2>
+          </div>
+          <div class="impact-grid" data-impact-card>
+            <div class="impact-stat">
+              <strong data-impact-time-saved>97%</strong>
+              <span>time saved</span>
+            </div>
+            <div class="impact-stat">
+              <strong data-impact-manual>2 days</strong>
+              <span>manual process</span>
+            </div>
+            <div class="impact-stat">
+              <strong data-impact-automated>30 min</strong>
+              <span>automated run</span>
+            </div>
+            <div class="impact-stat">
+              <strong data-impact-agents>5</strong>
+              <span>agents involved</span>
+            </div>
+            <div class="impact-stat">
+              <strong data-autonomy-score>92%</strong>
+              <span>autonomy score</span>
+            </div>
+            <div class="impact-stat">
+              <strong data-human-intervention>1 step</strong>
+              <span>human intervention</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="impact-card completion-card" data-completion-banner>
+          <div class="panel-subhead">
+            <p class="section-kicker">Completion</p>
+            <h2 data-completion-title>Run a demo to unlock the final onboarding package</h2>
+          </div>
+          <p data-completion-copy>
+            The final screen will reveal the generated email, employee ID, badge, checklist, and
+            the welcome email preview when the workflow finishes.
+          </p>
+          <div class="completion-grid" data-completion-grid>
+            <div><span>Email</span><strong>Hidden until complete</strong></div>
+            <div><span>Employee ID</span><strong>Hidden until complete</strong></div>
+            <div><span>Badge ID</span><strong>Hidden until complete</strong></div>
+            <div><span>Status</span><strong>Waiting</strong></div>
+          </div>
+          <button class="secondary" type="button" data-replay-button>Replay latest demo</button>
+        </article>
+      </section>
+
+      <section class="thinking-strip">
+        <article class="thinking-card">
+          <div class="panel-subhead">
+            <p class="section-kicker">Thinking</p>
+            <h2>Live agent thought stream</h2>
+          </div>
+          <p class="thinking-current" data-thinking-message>Ready to start the workflow.</p>
+          <div class="thinking-steps" data-thinking-steps></div>
+        </article>
+      </section>
+
+      <section class="scenario-strip">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Scenarios</p>
+            <h2>Choose the story you want to show</h2>
+          </div>
+          <p class="section-note">The recovery path includes a retry so the self-correcting behavior is visible.</p>
+        </div>
+        <div class="demo-launchers" data-demo-launchers></div>
+        <div class="scenario-grid" data-scenario-buttons></div>
+        <form class="onboarding-form" data-onboarding-form>
+          <label>
+            Employee name
+            <input name="employee_name" value="John" autocomplete="name" />
+          </label>
+          <label>
+            Role
+            <input name="role" value="Software Engineer" autocomplete="organization-title" />
+          </label>
+          <button class="primary" type="submit">Start Onboarding</button>
+        </form>
+        <article class="asset-panel" data-assets-card></article>
+      </section>
+
+      <section class="workspace">
+        <article class="panel workflow-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Workflow</p>
+              <h3>State machine and live status</h3>
+            </div>
+            <div class="metric-inline">
+              <span>Owner</span>
+              <strong data-current-owner>Waiting for a run</strong>
+            </div>
+          </div>
+          <div class="status-grid">
+            <div class="status-card">
+              <span>Current task</span>
+              <strong data-current-task>No task selected</strong>
+            </div>
+            <div class="status-card">
+              <span>Retries</span>
+              <strong data-retry-count>0</strong>
+            </div>
+            <div class="status-card">
+              <span>Exceptions</span>
+              <strong data-exception-count>0</strong>
+            </div>
+            <div class="status-card">
+              <span>Approvals</span>
+              <strong data-approval-count>0</strong>
+            </div>
+            <div class="status-card">
+              <span>Elapsed</span>
+              <strong data-elapsed-time>00:00</strong>
+            </div>
+            <div class="status-card">
+              <span>Audit events</span>
+              <strong data-log-count>0</strong>
+            </div>
+          </div>
+
+          <ol class="stage-list" data-stage-list></ol>
+
+          <div class="mini-panels">
+            <section class="mini-panel" data-employee-card></section>
+            <section class="mini-panel" data-metrics-card></section>
+            <section class="mini-panel" data-timeline-card></section>
+            <section class="mini-panel" data-summary-card></section>
+            <section class="mini-panel">
+              <div class="panel-subhead">
+                <p class="section-kicker">Task ledger</p>
+                <h4>Breakdown of work items</h4>
+              </div>
+              <ul class="mini-list" data-task-list></ul>
+            </section>
+          </div>
+        </article>
+
+        <aside class="panel log-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Decision trail</p>
+              <h3>Audit log</h3>
+            </div>
+            <p class="section-note">Every agent action is captured with a timestamp and reason.</p>
+          </div>
+          <ul class="event-list" data-event-list></ul>
+        </aside>
+      </section>
+    </main>
+
+    <script src="{% static 'orchestrator/app.js' %}" type="module"></script>
+  </body>
+</html>
